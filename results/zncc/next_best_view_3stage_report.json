@@ -1,0 +1,48 @@
+{
+  "object_center_xyz": [
+    0.44999999999999996,
+    -0.1,
+    0.8595027476549149
+  ],
+  "elapsed_sec": 7.112531620000027,
+  "stage1_coarse_hemisphere_search": {
+    "candidates_sampled": 24,
+    "candidates_reachable": 12,
+    "score_metric": "color_mae",
+    "best_index": 6,
+    "best_score": 0.9573681391775608,
+    "best_azimuth_deg": 105.04658430022702,
+    "best_elevation_deg": 24.82195350386319
+  },
+  "stage2_local_refinement": {
+    "candidates_sampled": 8,
+    "candidates_reachable": 8,
+    "score_metric": "zncc_plus_color_mae",
+    "best_index": 10002,
+    "best_score": 0.9118097364902495,
+    "best_azimuth_deg": 100.39162220885294,
+    "best_elevation_deg": 22.082960139729597
+  },
+  "stage3_fine_geometric_alignment": {
+    "candidates_sampled": 6,
+    "candidates_reachable": 6,
+    "score_metric": "zncc_plus_color_mae",
+    "best_index": 20000,
+    "best_score": 0.9448701798915863,
+    "best_azimuth_deg": 100.71309533262338,
+    "best_elevation_deg": 26.10294561531832,
+    "best_position_xyz_m": [
+      0.36875203987394745,
+      0.32945463983302936,
+      1.0736503028952462
+    ],
+    "best_joint_positions_rad": [
+      -1.9440178497208285,
+      -2.4191365741290762,
+      -1.504520937662178,
+      1.0812337751308847,
+      -1.0308420443147068,
+      2.984340677723175
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "seed": null,
+  "target_azimuth_deg": 270.0,
+  "target_elevation_deg": 20.0,
+  "azimuth_offset_deg": 0.0,
+  "method": "CLIP embedding cosine similarity, coarse->refine search, from-scratch PyBullet env",
+  "clip_model": "ViT-B-32",
+  "clip_pretrained": "openai",
+  "object_center_xyz": [
+    0.44999999999999996,
+    -0.1,
+    0.8595025017857552
+  ],
+  "elapsed_sec": 17.439950100000033,
+  "stage1_coarse_hemisphere_search": {
+    "candidates_sampled": 150,
+    "candidates_reachable": 33,
+    "clip_similarity": 0.9643099308013916,
+    "azimuth_deg": 257.8804384518544,
+    "elevation_deg": 19.876874070078827,
+    "position_xyz_m": [
+      0.38089440487989357,
+      -0.4218127044153104,
+      0.9785025017857552
+    ],
+    "joint_positions_rad": [
+      5.121878300480864,
+      -1.2194752594905691,
+      1.4748587057186104,
+      -0.8979115553594652,
+      -1.050398653578515,
+      -2.7854685778328427
+    ]
+  },
+  "stage2_local_refinement": {
+    "candidates_sampled": 15,
+    "candidates_reachable": 15,
+    "clip_similarity": 0.98512202501297,
+    "azimuth_deg": 264.29203914463307,
+    "elevation_deg": 7.089655132523218,
+    "position_xyz_m": [
+      0.4140016328423823,
+      -0.4601507858511451,
+      0.9045188219276972
+    ],
+    "joint_positions_rad": [
+      5.135312070833911,
+      -0.913432450877185,
+      1.210005489906706,
+      -0.6654147428779842,
+      -1.0783501818270385,
+      -2.960786307796897
+    ]
+  }
+}

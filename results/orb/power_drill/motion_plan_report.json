@@ -1,0 +1,165 @@
+{
+  "num_views_requested": 6,
+  "min_view_separation_deg": 15.0,
+  "route_order": "sorted by azimuth (sweeps around the hemisphere)",
+  "views": [
+    {
+      "view_index": 0,
+      "azimuth_deg": 0.0,
+      "elevation_deg": 77.16143185901595,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.5277717011515114,
+        -0.1,
+        1.09125
+      ],
+      "joint_positions_rad": [
+        -0.5479998997994233,
+        -1.6900255017646384,
+        1.9555231138484046,
+        -1.8151234076819998,
+        -1.5834134599595124,
+        -3.689253101242976
+      ]
+    },
+    {
+      "view_index": 1,
+      "azimuth_deg": 137.50776405003785,
+      "elevation_deg": 67.6683549907785,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.35193842902738004,
+        -0.01016756822627024,
+        1.07375
+      ],
+      "joint_positions_rad": [
+        -0.4453448880436564,
+        -1.751259263186241,
+        2.0687441922798495,
+        -2.0691331495668033,
+        -1.6261632795039833,
+        -5.9908441542626125
+      ]
+    },
+    {
+      "view_index": 10,
+      "azimuth_deg": 295.0776405003785,
+      "elevation_deg": 28.359350028157465,
+      "orb_similarity": 0.5,
+      "position_xyz_m": [
+        0.5805424592688537,
+        -0.37896165297051077,
+        0.9162499999999999
+      ],
+      "joint_positions_rad": [
+        5.475204935757781,
+        -0.9009490051280752,
+        1.1396449574884613,
+        -0.9601393308024213,
+        -1.3227149041886255,
+        -2.929092202235288
+      ]
+    },
+    {
+      "view_index": 10014,
+      "azimuth_deg": 337.1558826069877,
+      "elevation_deg": 6.941890633611445,
+      "orb_similarity": 0.8095238095238095,
+      "position_xyz_m": [
+        0.7488088171082267,
+        -0.2258784855166998,
+        0.7894780041861926
+      ],
+      "joint_positions_rad": [
+        5.811368041456233,
+        -0.12030673703124117,
+        -0.016378387487860857,
+        -0.18815518641649032,
+        -1.6399707054999506,
+        -3.1649315429436613
+      ]
+    },
+    {
+      "view_index": 10008,
+      "azimuth_deg": 342.5561936734339,
+      "elevation_deg": 23.92240964945269,
+      "orb_similarity": 0.7777777777777778,
+      "position_xyz_m": [
+        0.7434473268401913,
+        -0.1922072702814912,
+        0.8864504555287384
+      ],
+      "joint_positions_rad": [
+        5.853049358193048,
+        -0.5560868813545553,
+        0.5834584112507385,
+        -0.6483229963609074,
+        -1.6732057944872398,
+        -3.2145942243046335
+      ]
+    },
+    {
+      "view_index": 10006,
+      "azimuth_deg": 352.96330388735686,
+      "elevation_deg": 7.353216599595038,
+      "orb_similarity": 0.7,
+      "position_xyz_m": [
+        0.7543030962371157,
+        -0.1375615722980999,
+        0.7895674626385786
+      ],
+      "joint_positions_rad": [
+        5.941687692272866,
+        -0.17844037244121308,
+        0.09914624332009925,
+        -0.25778973909879965,
+        -1.7776400330636002,
+        -3.213412174060439
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from_view_index": 0,
+      "to_view_index": 1,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 1,
+      "to_view_index": 10,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10,
+      "to_view_index": 10014,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10014,
+      "to_view_index": 10008,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10008,
+      "to_view_index": 10006,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    }
+  ],
+  "all_segments_collision_free": true,
+  "hemisphere_plot": "output\\power_drill\\hemisphere_route.png"
+}

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+
+# Generated at runtime (curated results live in results/)
+output/
+artifacts/
+foundations/artifacts/
+foundations/generated_views/
+.clip_sim_generated/
+.orb_sim_generated/
+
+# C++ build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.so
+*.a
+tasks/tmp/
+tasks/task1/selected_views/
+tasks/task1/viewspace_images/
+tasks/task3/result_images/
+tasks/task3/results/
+tasks/task3/target_images/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ROS / colcon
+*.egg-info/
+build/
+install/
+log/

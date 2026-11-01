@@ -1,0 +1,53 @@
+{
+  "method": "ORB keypoints + Lowe's ratio test + RANSAC-verified homography, coarse->refine search, from-scratch PyBullet env",
+  "orb_features": 500,
+  "ratio_test_threshold": 0.75,
+  "ransac_reproj_threshold": 5.0,
+  "min_good_matches": 8,
+  "object_center_xyz": [
+    0.44999999999999996,
+    -0.1,
+    0.75
+  ],
+  "elapsed_sec": 5.902176300000065,
+  "stage1_coarse_hemisphere_search": {
+    "candidates_sampled": 40,
+    "candidates_reachable": 6,
+    "orb_similarity": 0.6666666666666666,
+    "azimuth_deg": 295.0776405003785,
+    "elevation_deg": 28.359350028157465,
+    "position_xyz_m": [
+      0.5805424592688537,
+      -0.37896165297051077,
+      0.9162499999999999
+    ],
+    "joint_positions_rad": [
+      5.475204935757781,
+      -0.9009490051280752,
+      1.1396449574884613,
+      -0.9601393308024213,
+      -1.3227149041886255,
+      -2.929092202235288
+    ]
+  },
+  "stage2_local_refinement": {
+    "candidates_sampled": 15,
+    "candidates_reachable": 15,
+    "orb_similarity": 0.8461538461538461,
+    "azimuth_deg": 291.35367082727925,
+    "elevation_deg": 26.305105005057268,
+    "position_xyz_m": [
+      0.5727348065281217,
+      -0.41392928534895623,
+      0.9166271860178796
+    ],
+    "joint_positions_rad": [
+      5.433077248646653,
+      -0.8425883375654007,
+      1.035845094125714,
+      -0.8820405159876316,
+      -1.298065298139373,
+      -2.923220263060503
+    ]
+  }
+}

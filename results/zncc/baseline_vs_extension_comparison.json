@@ -1,0 +1,18 @@
+{
+  "candidates_in_pool": 30,
+  "candidates_reachable": 15,
+  "baseline_arm_mechanics_pick": {
+    "index": 29,
+    "azimuth_deg": 27.725157451097118,
+    "elevation_deg": 77.74937604525914,
+    "quality_score_arm_mechanics": 0.6636519589101281,
+    "image_match_to_target": 0.716940151154995
+  },
+  "extension_image_match_pick": {
+    "index": 7,
+    "azimuth_deg": 242.554348350265,
+    "elevation_deg": 23.79721269882314,
+    "image_match_to_target": 0.9270861655473709
+  },
+  "same_viewpoint_chosen": false
+}

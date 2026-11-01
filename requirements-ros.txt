@@ -1,0 +1,7 @@
+# ROS Humble's apt-built numerical extensions use the NumPy 1.x ABI.
+# Install torch + matching torchvision separately (CPU or approved CUDA wheels).
+-r requirements-dinov3.txt
+numpy>=1.24,<2
+opencv-python-headless>=4.8,<4.12
+PyYAML>=6
+pytest>=7

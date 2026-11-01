@@ -1,0 +1,165 @@
+{
+  "num_views_requested": 6,
+  "min_view_separation_deg": 15.0,
+  "route_order": "sorted by azimuth (sweeps around the hemisphere)",
+  "views": [
+    {
+      "view_index": 0,
+      "azimuth_deg": 0.0,
+      "elevation_deg": 77.16143185901595,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.5277717011515114,
+        -0.1,
+        1.09125
+      ],
+      "joint_positions_rad": [
+        -0.5479998997994233,
+        -1.6900255017646384,
+        1.9555231138484046,
+        -1.8151234076819998,
+        -1.5834134599595124,
+        -3.689253101242976
+      ]
+    },
+    {
+      "view_index": 1,
+      "azimuth_deg": 137.50776405003785,
+      "elevation_deg": 67.6683549907785,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.35193842902738004,
+        -0.01016756822627024,
+        1.07375
+      ],
+      "joint_positions_rad": [
+        -0.4453448880436564,
+        -1.751259263186241,
+        2.0687441922798495,
+        -2.0691331495668033,
+        -1.6261632795039833,
+        -5.9908441542626125
+      ]
+    },
+    {
+      "view_index": 12,
+      "azimuth_deg": 210.09316860045396,
+      "elevation_deg": 22.02431283704216,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.16927470966543257,
+        -0.262686043859247,
+        0.88125
+      ],
+      "joint_positions_rad": [
+        4.615709384358105,
+        -1.8837361904334937,
+        2.4562850371582816,
+        -1.420142461222603,
+        -0.825714356797081,
+        -2.486612392183313
+      ]
+    },
+    {
+      "view_index": 10002,
+      "azimuth_deg": 291.35367082727925,
+      "elevation_deg": 26.305105005057268,
+      "orb_similarity": 0.8461538461538461,
+      "position_xyz_m": [
+        0.5727348065281217,
+        -0.41392928534895623,
+        0.9166271860178796
+      ],
+      "joint_positions_rad": [
+        5.433077248646653,
+        -0.8425883375654007,
+        1.035845094125714,
+        -0.8820405159876316,
+        -1.298065298139373,
+        -2.923220263060503
+      ]
+    },
+    {
+      "view_index": 10009,
+      "azimuth_deg": 309.35438856694924,
+      "elevation_deg": 17.592139271033062,
+      "orb_similarity": 0.8235294117647058,
+      "position_xyz_m": [
+        0.6533263226818014,
+        -0.347935665547633,
+        0.8516664029702129
+      ],
+      "joint_positions_rad": [
+        5.583305104885543,
+        -0.5820022570760531,
+        0.725278500093942,
+        -0.6573204593449586,
+        -1.4102730432676733,
+        -3.051545954413743
+      ]
+    },
+    {
+      "view_index": 5,
+      "azimuth_deg": 327.53882025018925,
+      "elevation_deg": 46.468847832627546,
+      "orb_similarity": 0.0,
+      "position_xyz_m": [
+        0.6533974257799916,
+        -0.22938479310209825,
+        1.0037500000000001
+      ],
+      "joint_positions_rad": [
+        2.9917565537714057,
+        -3.158445390903697,
+        0.6021878440087578,
+        0.4651096265271193,
+        -1.7873576137552996,
+        -5.923336777485483
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from_view_index": 0,
+      "to_view_index": 1,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 1,
+      "to_view_index": 12,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 12,
+      "to_view_index": 10002,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10002,
+      "to_view_index": 10009,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10009,
+      "to_view_index": 5,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    }
+  ],
+  "all_segments_collision_free": true,
+  "hemisphere_plot": "output\\dog\\hemisphere_route.png"
+}

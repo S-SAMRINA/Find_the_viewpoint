@@ -1,0 +1,165 @@
+{
+  "num_views_requested": 6,
+  "min_view_separation_deg": 15.0,
+  "route_order": "sorted by azimuth (sweeps around the hemisphere)",
+  "views": [
+    {
+      "view_index": 54,
+      "azimuth_deg": 225.41925870204432,
+      "elevation_deg": 15.862716305936203,
+      "clip_similarity": 0.9304931163787842,
+      "position_xyz_m": [
+        0.21368546990293302,
+        -0.3397985232521071,
+        0.9551691684524218
+      ],
+      "joint_positions_rad": [
+        4.754351039312568,
+        -1.6366415445472644,
+        2.0353109048350158,
+        -1.0463882258587165,
+        -0.8634917376844418,
+        -2.6847498380342842
+      ]
+    },
+    {
+      "view_index": 41,
+      "azimuth_deg": 237.8183260515516,
+      "elevation_deg": 26.530021018011162,
+      "clip_similarity": 0.9314455986022949,
+      "position_xyz_m": [
+        0.283217138046626,
+        -0.365034650277149,
+        1.0158358351190884
+      ],
+      "joint_positions_rad": [
+        4.9770717176660755,
+        -1.5808119673750436,
+        1.8265616556941286,
+        -1.101506958901274,
+        -0.9522234049720589,
+        -2.5529387967153303
+      ]
+    },
+    {
+      "view_index": 10004,
+      "azimuth_deg": 249.57948135053266,
+      "elevation_deg": 10.685301083181278,
+      "clip_similarity": 0.9619998931884766,
+      "position_xyz_m": [
+        0.3371726590650859,
+        -0.4030513481735043,
+        0.9205185563171885
+      ],
+      "joint_positions_rad": [
+        5.029767795807212,
+        -1.2130567091666766,
+        1.6297566473913752,
+        -0.8958982515604839,
+        -0.9551229210289036,
+        -2.849944393938644
+      ]
+    },
+    {
+      "view_index": 10012,
+      "azimuth_deg": 257.97411424983346,
+      "elevation_deg": 23.448087112085386,
+      "clip_similarity": 0.968208909034729,
+      "position_xyz_m": [
+        0.38159013072111136,
+        -0.42112965872960684,
+        1.0019132255899261
+      ],
+      "joint_positions_rad": [
+        5.140279456133094,
+        -1.2532431872106056,
+        1.4586710786487938,
+        -0.9197161230286482,
+        -1.0611088665572692,
+        -2.741109876430178
+      ]
+    },
+    {
+      "view_index": 10010,
+      "azimuth_deg": 264.29203914463307,
+      "elevation_deg": 7.089655132523218,
+      "clip_similarity": 0.98512202501297,
+      "position_xyz_m": [
+        0.4140016328423823,
+        -0.4601507858511451,
+        0.9045188219276972
+      ],
+      "joint_positions_rad": [
+        5.135312070833911,
+        -0.913432450877185,
+        1.210005489906706,
+        -0.6654147428779842,
+        -1.0783501818270385,
+        -2.960786307796897
+      ]
+    },
+    {
+      "view_index": 44,
+      "azimuth_deg": 290.34161820166537,
+      "elevation_deg": 23.99561129168322,
+      "clip_similarity": 0.9365018606185913,
+      "position_xyz_m": [
+        0.5611511081851314,
+        -0.3998110294359424,
+        1.0018358351190884
+      ],
+      "joint_positions_rad": [
+        5.424721429572718,
+        -0.9066540165143017,
+        0.9276289996993665,
+        -0.6711100926308825,
+        -1.2815036929845596,
+        -2.92824649017653
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from_view_index": 54,
+      "to_view_index": 41,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 41,
+      "to_view_index": 10004,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10004,
+      "to_view_index": 10012,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10012,
+      "to_view_index": 10010,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    },
+    {
+      "from_view_index": 10010,
+      "to_view_index": 44,
+      "collision_free": true,
+      "used_detour": false,
+      "attempts": 1,
+      "waypoints": 24
+    }
+  ],
+  "all_segments_collision_free": true,
+  "hemisphere_plot": "output\\dog_slide_dense\\hemisphere_route.png"
+}
