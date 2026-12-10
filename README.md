@@ -4,10 +4,6 @@ Given **one reference RGB image** of an object, move an **eye-in-hand camera on 
 
 Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics, summer semester 2026.
 
-![Adaptive DINOv3+SIFT search on the Power Drill](docs/images/active-perception/drill-trajectory-visualization.gif)
-
----
-
 ## Key results
 
 **Simulation** (PyBullet, 640×480 wrist camera, 3 objects). Scores use each method's own scale; CLIP / ORB values are mean ± std of 3 seeded runs.
@@ -34,6 +30,12 @@ Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics
 - **Image-based ranking matters**: on the same candidate pool, ranking by ZNCC image match picked a view with **0.927** match, while ranking only by arm mechanics picked one with 0.717.
 - **A high score is not the same as a small pose error**: the Dog reaches 0.970 but its camera is 7.2 cm from the target pose, so pose accuracy is measured separately.
 - DINOv3 + SIFT was taken to the real robot because its adaptive stopping suits a setting where the number of needed views is unknown.
+
+---
+
+## Demo
+
+![Adaptive DINOv3+SIFT search on the Power Drill](docs/images/active-perception/drill-trajectory-visualization.gif)
 
 ---
 
@@ -186,6 +188,17 @@ python -m unittest discover -s tests -v
 Real robot (ROS 2 Humble): build `findvp_ros` with colcon and follow [docs/real_robot_deployment.md](docs/real_robot_deployment.md).
 
 CuRobo needs an NVIDIA GPU and the Docker image in `Dockerfile.curobo-v1`; see [docs/wiki/CuRobo-Setup.md](docs/wiki/CuRobo-Setup.md). Every option is listed in [docs/wiki/CLI-Reference.md](docs/wiki/CLI-Reference.md).
+
+## Team
+
+| Role | Name |
+|---|---|
+| Team | **Samrina Sheriff**, Rafay Aamir |
+| Supervisor | Sicong Pan |
+
+**My part (Samrina):** view sampling and clustering, SIFT feature similarity, DINOv3 feature matching, 6-DoF pose definition, next-best-view selection, and simulation in PyBullet.
+
+Humanoid Robots Lab, University of Bonn · summer semester 2026
 
 ## References
 - Oquab et al., *DINOv2: Learning Robust Visual Features without Supervision*, 2023, and Siméoni et al., *DINOv3*, 2025.
