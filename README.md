@@ -262,10 +262,6 @@ Each run shows the arm searching the hemisphere around the object and refining t
 </tr>
 </table>
 
-### Real robot run
-
-<!-- real-robot video goes here -->
-
 ## Team
 
 | Role | Name |
