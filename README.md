@@ -262,6 +262,16 @@ Each run shows the arm searching the hemisphere around the object and refining t
 </tr>
 </table>
 
+### Real robot run (UR5e, 2× speed)
+
+The arm visits the candidate views around the cereal carton and converges on the target viewpoint.
+
+REAL_ROBOT_VIDEO_HERE
+
+### Running the search from the terminal (4× speed)
+
+TERMINAL_VIDEO_HERE
+
 ## Team
 
 | Role | Name |
