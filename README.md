@@ -1,8 +1,52 @@
-# Find the Viewpoint: Active-Perception Next-Best-View Planning on a UR5e
+<p align="center"><img src="docs/images/showcase/hero.png" width="100%" alt="Find the Viewpoint: one photo in, the robot arm finds the camera view that took it" /></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Robot-UR5e_+_RealSense_D435-6A1B9A?style=flat" />
+<img src="https://img.shields.io/badge/ROS_2-Humble-8E24AA?style=flat&logo=ros&logoColor=white" />
+<img src="https://img.shields.io/badge/Vision-DINOv3_·_CLIP_·_SIFT_·_ORB-AB47BC?style=flat" />
+<img src="https://img.shields.io/badge/Planning-cuRobo_·_MoveIt-C2185B?style=flat" />
+<img src="https://img.shields.io/badge/Sim-PyBullet_·_Isaac_Sim-E91E63?style=flat" />
+</p>
+
+<p align="center">
+<b>Lab course project · Humanoid Robots Lab · University of Bonn · Summer 2026</b><br/>
+<a href="#videos">Videos</a> · <a href="#real-robot-result">Real-robot result</a> · <a href="#simulation-results">Simulation results</a> · <a href="#how-it-works">How it works</a> · <a href="#getting-started">Getting started</a>
+</p>
 
 Given **one reference RGB image** of an object, move an **eye-in-hand camera on a UR5e arm** to a reachable viewpoint that reproduces that image. The project goes from simple view matching on rendered meshes, through a full PyBullet simulation with reachability checks and motion planning, to a **run on the physical UR5e**.
 
-Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics, summer semester 2026.
+<img src="docs/images/showcase/stats.png" width="100%" alt="Key numbers" />
+
+## The project in 5 steps
+
+<img src="docs/images/showcase/pipeline.png" width="100%" alt="Pipeline: target photo, search, check, capture, score, refine" />
+
+### 1 · Find the object first
+<img src="docs/images/showcase/step1.png" width="100%" alt="Object isolation with DINOv3 clusters" />
+
+### 2 · Search on the real robot
+<img src="docs/images/showcase/step2_robot.gif" width="100%" alt="UR5e moving through candidate views" />
+
+### 3 · Score every view
+<img src="docs/images/showcase/step3.png" width="100%" alt="DINOv3 and SIFT matches between target and candidate" />
+
+### 4 · Zoom in on the best region
+<img src="docs/images/showcase/step4_refine.gif" width="100%" alt="Score improving level by level" />
+
+### 5 · The result
+<img src="docs/images/showcase/step5.png" width="100%" alt="Target vs best view for three objects" />
+
+## Videos
+
+### Real robot run (2× speed)
+
+REAL_ROBOT_VIDEO_HERE
+
+### Running the search from the terminal (4× speed)
+
+TERMINAL_VIDEO_HERE
+
+---
 
 ## Real-robot result
 
@@ -261,16 +305,6 @@ Each run shows the arm searching the hemisphere around the object and refining t
 <td align="center" width="33%"><img src="docs/images/active-perception/drill-trajectory-visualization.gif" width="100%" /><br/><b>Power Drill</b> · score 0.972 · 10 views</td>
 </tr>
 </table>
-
-### Real robot run (UR5e, 2× speed)
-
-The arm visits the candidate views around the cereal carton and converges on the target viewpoint.
-
-REAL_ROBOT_VIDEO_HERE
-
-### Running the search from the terminal (4× speed)
-
-TERMINAL_VIDEO_HERE
 
 ## Team
 
