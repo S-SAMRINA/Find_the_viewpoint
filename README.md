@@ -4,7 +4,7 @@ Given **one reference RGB image** of an object, move an **eye-in-hand camera on 
 
 Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics, summer semester 2026.
 
-## Key results
+## Results
 
 **Simulation** (PyBullet, 640×480 wrist camera, 3 objects). Scores use each method's own scale; CLIP / ORB values are mean ± std of 3 seeded runs.
 
@@ -18,6 +18,24 @@ Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics
 | **ORB + RANSAC** (fixed 40 + 15) | Final score | 0.921 ± 0.004 | 0.775 ± 0.123 | 0.955 ± 0.025 |
 | | Runtime | **6.0 ± 0.7 s** | **10.5 ± 2.2 s** | **7.1 ± 0.8 s** |
 
+### The search in action (simulation, DINOv3 + SIFT)
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/images/active-perception/trajectory-visualization.gif" width="100%" /><br/><b>Dog</b> · score 0.970 · 17 views</td>
+<td align="center" width="33%"><img src="docs/images/active-perception/beer-trajectory-visualization.gif" width="100%" /><br/><b>Christmas Bear</b> · score 0.963 · 30 views</td>
+<td align="center" width="33%"><img src="docs/images/active-perception/drill-trajectory-visualization.gif" width="100%" /><br/><b>Power Drill</b> · score 0.972 · 10 views</td>
+</tr>
+</table>
+
+**DINOv3 + SIFT search details**
+
+| Metric | Dog | Christmas Bear | Power Drill |
+|---|---|---|---|
+| Camera travel | 302.6 cm | 333.3 cm | 285.5 cm |
+| PSNR / SSIM vs. target | 18.51 dB / 0.895 | 18.50 dB / 0.796 | 15.47 dB / 0.858 |
+| DINO / SIFT inliers | 149/154 · 233/255 | 98/117 · 1,385/1,415 | 81/89 · 282/295 |
+
 **Real robot** (UR5e + wrist RealSense, ROS 2, cereal carton, DINOv3 + SIFT):
 
 | Final score | Captures | Runtime | Position error | Rotation error |
@@ -30,12 +48,6 @@ Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics
 - **Image-based ranking matters**: on the same candidate pool, ranking by ZNCC image match picked a view with **0.927** match, while ranking only by arm mechanics picked one with 0.717.
 - **A high score is not the same as a small pose error**: the Dog reaches 0.970 but its camera is 7.2 cm from the target pose, so pose accuracy is measured separately.
 - DINOv3 + SIFT was taken to the real robot because its adaptive stopping suits a setting where the number of needed views is unknown.
-
----
-
-## Demo
-
-![Adaptive DINOv3+SIFT search on the Power Drill](docs/images/active-perception/drill-trajectory-visualization.gif)
 
 ---
 
