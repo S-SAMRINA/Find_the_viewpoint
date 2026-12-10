@@ -4,7 +4,21 @@ Given **one reference RGB image** of an object, move an **eye-in-hand camera on 
 
 Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics, summer semester 2026.
 
-## Results
+## Real-robot result
+
+The full pipeline running on a physical **UR5e** with a wrist **RealSense D435** (ROS 2, cereal carton, DINOv3 + SIFT):
+
+![Real-world run on the UR5e: RViz plan, robot and captured views](docs/images/real-world/real_world_run.jpg)
+
+The target image of a cereal carton was captured by the robot at a known pose (r = 0.45 m, azimuth 330°, elevation 35°). The search started from r = 0.40 m with a threshold of 0.95. The score rose **0.880 → 0.918 → 0.967** and passed the threshold at level 2; a radial probe at +0.04 m gave the final view.
+
+| Final score | Captures | Runtime | Position error | Rotation error |
+|---|---|---|---|---|
+| **0.968** | 13 | 340.8 s | **37.9 mm** | **5.7°** |
+
+---
+
+## Simulation results
 
 **Simulation** (PyBullet, 640×480 wrist camera, 3 objects). Scores use each method's own scale; CLIP / ORB values are mean ± std of 3 seeded runs.
 
@@ -18,29 +32,17 @@ Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics
 | **ORB + RANSAC** (fixed 40 + 15) | Final score | 0.921 ± 0.004 | 0.775 ± 0.123 | 0.955 ± 0.025 |
 | | Runtime | **6.0 ± 0.7 s** | **10.5 ± 2.2 s** | **7.1 ± 0.8 s** |
 
-### The search in action (simulation, DINOv3 + SIFT)
+**Camera travel and image similarity** (from the final report; PSNR/SSIM are computed between the target and the best view)
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/images/active-perception/trajectory-visualization.gif" width="100%" /><br/><b>Dog</b> · score 0.970 · 17 views</td>
-<td align="center" width="33%"><img src="docs/images/active-perception/beer-trajectory-visualization.gif" width="100%" /><br/><b>Christmas Bear</b> · score 0.963 · 30 views</td>
-<td align="center" width="33%"><img src="docs/images/active-perception/drill-trajectory-visualization.gif" width="100%" /><br/><b>Power Drill</b> · score 0.972 · 10 views</td>
-</tr>
-</table>
-
-**DINOv3 + SIFT search details**
-
-| Metric | Dog | Christmas Bear | Power Drill |
-|---|---|---|---|
-| Camera travel | 302.6 cm | 333.3 cm | 285.5 cm |
-| PSNR / SSIM vs. target | 18.51 dB / 0.895 | 18.50 dB / 0.796 | 15.47 dB / 0.858 |
-| DINO / SIFT inliers | 149/154 · 233/255 | 98/117 · 1,385/1,415 | 81/89 · 282/295 |
-
-**Real robot** (UR5e + wrist RealSense, ROS 2, cereal carton, DINOv3 + SIFT):
-
-| Final score | Captures | Runtime | Position error | Rotation error |
+| Method | Metric | Dog | Christmas Bear | Power Drill |
 |---|---|---|---|---|
-| **0.968** | 13 | 340.8 s | **37.9 mm** | **5.7°** |
+| **DINOv3 + SIFT** | Camera travel | 302.6 cm | 333.3 cm | 285.5 cm |
+| | PSNR / SSIM | 18.51 dB / 0.895 | 18.50 dB / 0.796 | 15.47 dB / 0.858 |
+| | DINO / SIFT inliers | 149/154 · 233/255 | 98/117 · 1,385/1,415 | 81/89 · 282/295 |
+| **CLIP** | 6-view route length | 145.0 cm | 341.5 cm | 125.3 cm |
+| | PSNR / SSIM | 23.63 dB / 0.945 | 15.27 dB / 0.719 | 14.28 dB / 0.831 |
+| **ORB + RANSAC** | 6-view route length | 156.8 cm | 341.5 cm | 136.3 cm |
+| | PSNR / SSIM | 23.49 dB / 0.944 | 15.27 dB / 0.719 | 11.19 dB / 0.779 |
 
 **Takeaways**
 - **DINOv3 + SIFT** gives the highest and most consistent scores and **stops by itself** once the view is good enough (10–30 captures). It is slow because the robot moves to every view it scores.
@@ -51,23 +53,53 @@ Lab course project (Humanoid Robots Lab), **University of Bonn**, M.Sc. Robotics
 
 ---
 
-## Pipeline
+## How it works
+
+### Problem
+Given a target image $I^\star$ of an object with centre $c$, find the reachable camera pose whose image looks most like the target:
+
+$$T^\star = \arg\max_{T_{WC} \in V_{\text{feasible}}} S\big(I^\star, I(T_{WC})\big)$$
+
+$V_{\text{feasible}}$ contains only poses with an accepted IK solution and a validated, collision-free motion. Every candidate is a look-at pose on a hemisphere around the object (optical axis towards $c$, no roll; rolls of 0°, ±90° and 180° are also tried).
+
+### One shared active-perception loop
+All three methods run the same six-block loop. Three blocks are shared; the decision blocks (★) differ per method.
+
+| Block | DINOv3 + SIFT | CLIP / ORB + RANSAC |
+|---|---|---|
+| Search strategy ★ | 3 hemisphere wedges (spherical triangles) | 40 Fibonacci samples |
+| IK and motion validation | cuRobo IK + path, re-checked in PyBullet | PyBullet IK, limits, collision, line of sight |
+| Capture and score | $S$ (DINOv3 + SIFT) | $S_{CLIP}$ / $S_{ORB}$ |
+| Retain best, test stop ★ | threshold, patience, look-ahead | best per stage, fixed budget |
+| Divide & conquer ★ | split the best triangle into 3 | 15 resamples near the best |
+| Final refinement ★ | radial probes along the viewing ray | 6-view collision-checked route |
 
 ```
-target image ──► sample candidate camera poses on a hemisphere around the object
-                 │
-                 ▼
-                 IK + joint limits + collision + line-of-sight check   (PyBullet or CuRobo)
-                 │
-                 ▼
-                 capture / render the wrist-camera image ──► score vs. target
-                 │                                            (DINOv3+SIFT · CLIP · ORB+RANSAC · ZNCC)
-                 ▼
-                 keep the best view, refine around it, stop when good enough
-                 │
-                 ▼
-                 collision-checked motion to the final view(s)
+target image ──► search strategy ──► IK + motion validation ──► capture + score
+                       ▲                                              │
+                       │                                              ▼
+              divide & conquer ◄──── continue ◄──── keep global best, test stopping
+                                                                      │ stop
+                                                                      ▼
+                                                              final refinement
 ```
+
+### Similarity scores
+**DINOv3 + SIFT.** The object is masked and cropped first. $A$ is the symmetric mean of best-patch cosine similarities of DINOv3 features; $K$ = RANSAC inliers, $M$ = tentative matches:
+
+$$G=\sqrt{\tfrac{K_D}{M_D}\min\!\big(1,\tfrac{K_D}{30}\big)},\quad H=\sqrt{\tfrac{K_S}{M_S}\min\!\big(1,\tfrac{K_S}{12}\big)},\quad D = 0.75A + 0.25G,\quad S = 0.75D + 0.25H$$
+
+**CLIP.** Both full frames go through a frozen ViT-B/32: $S_{CLIP} = \cos(e_{target}, e_{cand})$.
+
+**ORB + RANSAC.** Up to 500 ORB keypoints, Lowe's ratio test (0.75), RANSAC homography (5 px): $S_{ORB} = K/M$ if $M \ge 8$, else 0.
+
+The three scores use different scales, so they rank views within a method but are not comparable across methods. $S = 0.97$ is a score threshold, not 97 % pose accuracy.
+
+### Search and stopping
+- **Adaptive triangle search (DINOv3 + SIFT):** the hemisphere (r = 0.40 m) is split into 3 wedges, giving first views at 60°, 180° and 300° azimuth and 45° elevation. Only the best region is split into 3 children per level, so at most 3 + 3d views are captured after depth d. Unreachable centroids are blended toward the triangle vertices; if a path fails, the robot returns home and replans.
+- **Stopping:** stop when the best score reaches 0.97, at depth 7, or after two levels without a gain of at least 0.002. If a level drops by at most 0.030, one look-ahead level is allowed, and a worse view never replaces the best one.
+- **Radial refinement:** probes move the camera along the viewing ray in 2 cm steps (k = ±1, ±2) and continue while the score improves, within 0.20–0.60 m.
+- **Fibonacci search (CLIP, ORB):** 40 golden-angle candidates cover the hemisphere evenly, then 15 are resampled around the winner (fixed budget of 55). The radius scales with object size, $r=\max\big(0.35\,\text{m},\ 1.35\,h/\tan(\text{fov}_v/2)\big)$; only the Christmas Bear is widened (0.62 m). The six best views at least 15° apart are joined into one collision-checked route.
 
 ## Project stages
 
@@ -131,6 +163,21 @@ Step-by-step guide: [docs/real_robot_deployment.md](docs/real_robot_deployment.m
 On the real run, motion was planned with cuRobo and executed at 1/8 speed. The hand-eye transform was solved with **Tsai–Lenz** from 17 poses (mean validation spread **3.9 mm / 0.8°**). From a robot-captured target of a cereal carton, the score rose 0.880 → 0.918 → 0.967 over two refinement levels, and a radial probe gave the final view (**0.968**). See [real_world/README.md](real_world/README.md).
 
 ---
+
+## Advantages and limitations
+
+| Method | Advantages | Limitations |
+|---|---|---|
+| **DINOv3 + SIFT** | Highest, most consistent scores; adaptive, stops when good enough | Slowest: the robot visits every view it scores |
+| **CLIP** | Fast, fixed search time; works on low-texture objects | No geometric verification; a similar look is not the same as the correct pose |
+| **ORB + RANSAC** | Fastest, no learned model; geometrically verified matches | Needs textured surfaces; sensitive to camera distance |
+
+**General limitations:** one search branch can miss better alternatives, and a high visual score can hide a pose error. The simulation assumes a known object centre and camera extrinsics, a simple scene and kinematic motion. IK and collision checks are discrete, so they do not prove continuous collision freedom.
+
+## Conclusion and future work
+Inside one shared pipeline, DINOv3 + SIFT reached **0.963–0.972 with 10–30 captures**, at the cost of the longest runtime. CLIP is fast but has no geometric check, and ORB + RANSAC is the fastest but needs textured objects. On the real UR5e, DINOv3 + SIFT reached **0.968 in 13 captures**, ending 37.9 mm / 5.7° from the target pose.
+
+**Next steps:** one-shot view planning (predict the best view directly, with fewer captures and less motion), shape completion to predict unseen viewpoints, and 3DGS / NeRF rendering to score candidate views without moving the robot.
 
 ## Repository structure
 
@@ -200,6 +247,24 @@ python -m unittest discover -s tests -v
 Real robot (ROS 2 Humble): build `findvp_ros` with colcon and follow [docs/real_robot_deployment.md](docs/real_robot_deployment.md).
 
 CuRobo needs an NVIDIA GPU and the Docker image in `Dockerfile.curobo-v1`; see [docs/wiki/CuRobo-Setup.md](docs/wiki/CuRobo-Setup.md). Every option is listed in [docs/wiki/CLI-Reference.md](docs/wiki/CLI-Reference.md).
+
+## Demos
+
+### Simulation runs (DINOv3 + SIFT)
+
+Each run shows the arm searching the hemisphere around the object and refining toward the best view.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/images/active-perception/trajectory-visualization.gif" width="100%" /><br/><b>Dog</b> · score 0.970 · 17 views</td>
+<td align="center" width="33%"><img src="docs/images/active-perception/beer-trajectory-visualization.gif" width="100%" /><br/><b>Christmas Bear</b> · score 0.963 · 30 views</td>
+<td align="center" width="33%"><img src="docs/images/active-perception/drill-trajectory-visualization.gif" width="100%" /><br/><b>Power Drill</b> · score 0.972 · 10 views</td>
+</tr>
+</table>
+
+### Real robot run
+
+<!-- real-robot video goes here -->
 
 ## Team
 
