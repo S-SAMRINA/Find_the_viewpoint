@@ -38,13 +38,9 @@ Given **one reference RGB image** of an object, move an **eye-in-hand camera on 
 
 ## Videos
 
-### Real robot run (2× speed)
+### Real robot run (UR5e, 2× speed)
 
 REAL_ROBOT_VIDEO_HERE
-
-### Running the search from the terminal (4× speed)
-
-TERMINAL_VIDEO_HERE
 
 ---
 
