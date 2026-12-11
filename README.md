@@ -40,7 +40,7 @@ Given **one reference RGB image** of an object, move an **eye-in-hand camera on 
 
 ### Real robot run (UR5e, 2× speed)
 
-REAL_ROBOT_VIDEO_HERE
+https://github.com/user-attachments/assets/0fcc283a-4f01-4616-b8a0-d5f98e7176a1
 
 ---
 
